@@ -5,7 +5,7 @@ const config = require('../config');
 
 module.exports = (store) => {
   const r = express.Router();
-  const sign = (u) => jwt.sign({ id: u._id, email: u.email }, config.jwtSecret, { expiresIn: '12h' });
+  const sign = (u) => jwt.sign({ id: u._id, email: u.email }, config.jwtSecret, { expiresIn: '7d' });
 
   r.post('/register', async (req, res) => {
     const { name, email, password } = req.body || {};

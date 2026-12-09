@@ -1,0 +1,7 @@
+engine 
+.\venv\Scripts\python tools\make_demo_image.py
+.\venv\Scripts\python cli.py analyze sample_data\demo_cpplus.img --out reports --tz +05:30 --analytics --examiner "Your Name"
+
+Backend- venv\Scripts\python.exe app.py
+api- node src\server.js
+frontend - npm run dev

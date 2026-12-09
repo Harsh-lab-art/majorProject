@@ -1,0 +1,64 @@
+:root {
+  --shadow-neo-raised:  6px 6px 14px 0 var(--neo-dark), -6px -6px 14px 0 var(--neo-light);
+  --shadow-neo-pressed: inset 4px 4px 10px 0 var(--neo-dark), inset -4px -4px 10px 0 var(--neo-light);
+  --shadow-neo-subtle:  3px 3px 8px 0 var(--neo-dark), -3px -3px 8px 0 var(--neo-light);
+  --shadow-neo-subtle-pressed: inset 3px 3px 8px 0 var(--neo-dark), inset -3px -3px 8px 0 var(--neo-light);
+  --shadow-neo-success-raised: 6px 6px 14px 0 var(--neo-dark), -6px -6px 14px 0 var(--neo-light);
+  --shadow-neo-warning-raised: 6px 6px 14px 0 var(--neo-dark), -6px -6px 14px 0 var(--neo-light);
+  --shadow-neo-error-raised:   6px 6px 14px 0 var(--neo-dark), -6px -6px 14px 0 var(--neo-light);
+  --shadow-neo-primary-raised: 6px 6px 14px 0 var(--neo-dark), -6px -6px 14px 0 var(--neo-light);
+  --neo-gradient: linear-gradient(145deg,#f4f6fa 0%,#e4e9f0 100%);
+}
+.neo { background: var(--neo-bg); box-shadow: var(--shadow-neo-raised); border-radius: var(--radius-xl); border: none; }
+.neo-raised { background: var(--neo-bg); box-shadow: var(--shadow-neo-raised); border-radius: var(--radius-xl); }
+.neo-pressed { background: var(--neo-bg); box-shadow: var(--shadow-neo-pressed); border-radius: var(--radius-xl); }
+.neo-subtle  { background: var(--neo-bg); box-shadow: var(--shadow-neo-subtle); border-radius: var(--radius-lg); }
+.neo-subtle-pressed { background: var(--neo-bg); box-shadow: var(--shadow-neo-subtle-pressed); border-radius: var(--radius-lg); }
+.neo-card {
+  background: var(--neo-bg); box-shadow: var(--shadow-neo-raised); border-radius: 16px;
+  padding: var(--space-5); border: none;
+  transition: box-shadow var(--duration-normal) var(--ease-out), transform var(--duration-normal) var(--ease-out);
+}
+.neo-card:hover { transform: translateY(-2px); }
+.neo-btn-primary {
+  background: var(--neo-bg); box-shadow: var(--shadow-neo-raised); border-radius: 14px; border: none;
+  padding: 12px 24px; color: var(--color-accent-blue);
+  font-family: var(--font-sans); font-size: var(--text-body-sm); font-weight: var(--font-weight-semibold);
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  transition: box-shadow var(--duration-normal) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+.neo-btn-primary:hover  { transform: translateY(-2px); }
+.neo-btn-primary:active { box-shadow: var(--shadow-neo-pressed); transform: scale(0.99); }
+.neo-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.neo-btn-secondary {
+  background: var(--neo-bg); box-shadow: var(--shadow-neo-subtle); border-radius: var(--radius-lg); border: none;
+  padding: var(--space-3) var(--space-5); color: var(--color-fg-muted);
+  font-family: var(--font-sans); font-size: var(--text-body-sm); font-weight: var(--font-weight-medium);
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  transition: box-shadow var(--duration-normal) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+.neo-btn-secondary:hover  { transform: translateY(-1px); }
+.neo-btn-secondary:active { box-shadow: var(--shadow-neo-subtle-pressed); transform: scale(0.98); }
+.neo-badge {
+  background: var(--neo-bg); box-shadow: var(--shadow-neo-subtle); border-radius: var(--radius-full);
+  padding: var(--space-1) var(--space-4); font-size: var(--text-caption); font-weight: var(--font-weight-medium);
+  color: var(--color-fg-muted); display: inline-flex; align-items: center; gap: var(--space-2); border: none;
+}
+.neo-badge-verified { box-shadow: var(--shadow-neo-success-raised); color: var(--color-accent-green); }
+.neo-badge-verified::before { content:''; width:7px; height:7px; background: var(--color-accent-green); border-radius: var(--radius-full); }
+.neo-badge-unverified { box-shadow: var(--shadow-neo-warning-raised); color: var(--color-accent-amber); }
+.neo-badge-unverified::before { content:''; width:7px; height:7px; background: var(--color-accent-amber); border-radius: var(--radius-full); }
+.neo-badge-failed { box-shadow: var(--shadow-neo-error-raised); color: var(--color-accent-red); }
+.neo-badge-failed::before { content:''; width:7px; height:7px; background: var(--color-accent-red); border-radius: var(--radius-full); }
+.neo-progress { background: var(--neo-bg); box-shadow: var(--shadow-neo-pressed); border-radius: var(--radius-full); height: 6px; overflow: hidden; position: relative; }
+.neo-progress-fill { height: 100%; background: var(--color-accent-blue); border-radius: var(--radius-full); transition: width var(--duration-slow) var(--ease-out); }
+.neo-progress-fill::after { content:''; position: absolute; inset:0; background: linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent); animation: shimmer 2s infinite; }
+.neo-avatar { width:38px; height:38px; border-radius: var(--radius-full); background: var(--neo-bg); box-shadow: var(--shadow-neo-raised); display: inline-flex; align-items: center; justify-content: center; }
+.neo-dot { width:10px; height:10px; border-radius: var(--radius-full); background: var(--neo-bg); box-shadow: var(--shadow-neo-subtle); display: inline-block; transition: all var(--duration-normal) var(--ease-out); }
+.neo-dot-active  { background: var(--color-accent-blue);  }
+.neo-dot-success { background: var(--color-accent-green); }
+.neo-dot-warning { background: var(--color-accent-amber); }
+.neo-dot-error   { background: var(--color-accent-red);   }
+@keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+@keyframes neoPulse { 0%,100% { box-shadow: var(--shadow-neo-raised); } 50% { box-shadow: var(--shadow-neo-raised), 0 0 0 6px rgba(59,110,224,0.12); } }
+.neo-pulse { animation: neoPulse 2.4s ease-in-out infinite; }

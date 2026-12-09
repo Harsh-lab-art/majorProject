@@ -4,6 +4,14 @@ const TOKEN_KEY = 'omnitrace_token';
 export const getToken = () => localStorage.getItem(TOKEN_KEY);
 export const setToken = (t) => (t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY));
 
+// Called by api.js when a 401 is received — clears the token and redirects to /login.
+// Assigned externally by App.jsx so api.js stays framework-agnostic.
+export let onUnauthorized = () => {
+  setToken(null);
+  window.location.href = '/login';
+};
+export const setUnauthorizedHandler = (fn) => { onUnauthorized = fn; };
+
 async function request(path, options = {}) {
   const res = await fetch(path, {
     ...options,
@@ -14,7 +22,13 @@ async function request(path, options = {}) {
     },
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw Object.assign(new Error(data.error || `Request failed (${res.status})`), { status: res.status, data });
+  if (!res.ok) {
+    if (res.status === 401) {
+      onUnauthorized();
+      throw Object.assign(new Error('Session expired. Please sign in again.'), { status: 401, data });
+    }
+    throw Object.assign(new Error(data.error || `Request failed (${res.status})`), { status: res.status, data });
+  }
   return data;
 }
 
@@ -33,6 +47,7 @@ export function acquire({ file, oem, dvrTz, onProgress }) {
     xhr.onload = () => {
       let data = {};
       try { data = JSON.parse(xhr.responseText); } catch { /* non-JSON error body */ }
+      if (xhr.status === 401) { onUnauthorized(); return reject(Object.assign(new Error('Session expired. Please sign in again.'), { status: 401 })); }
       if (xhr.status >= 200 && xhr.status < 300) resolve(data);
       else reject(Object.assign(new Error(data.error || `Upload failed (${xhr.status})`), { status: xhr.status, data }));
     };
@@ -49,6 +64,7 @@ export function acquire({ file, oem, dvrTz, onProgress }) {
 export async function openReportPdf(id) {
   const res = await fetch(`/api/report/${id}`, { headers: { Authorization: `Bearer ${getToken()}` } });
   if (!res.ok) {
+    if (res.status === 401) { onUnauthorized(); throw new Error('Session expired. Please sign in again.'); }
     const data = await res.json().catch(() => ({}));
     throw new Error(data.error || `Report unavailable (${res.status})`);
   }
@@ -59,6 +75,7 @@ export async function openReportPdf(id) {
 export async function fetchClipBlob(caseId, clipId, fmt) {
   const res = await fetch(`/api/case/${caseId}/clip/${clipId}/${fmt}`, { headers: { Authorization: `Bearer ${getToken()}` } });
   if (!res.ok) {
+    if (res.status === 401) { onUnauthorized(); throw new Error('Session expired. Please sign in again.'); }
     const data = await res.json().catch(() => ({}));
     throw new Error(data.error || `Download failed (${res.status})`);
   }
